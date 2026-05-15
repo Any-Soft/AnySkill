@@ -90,7 +90,15 @@ Install one skill into Cursor:
 anyskill install code-review --runtime cursor
 ```
 
-Install one skill into multiple runtimes:
+Install one skill into all runtimes declared by that skill:
+
+```bash
+anyskill install code-review
+```
+
+For example, if `code-review` declares `runtimes = ["codex", "claude", "cursor"]`, omitting `--runtime` installs it into all three runtime folders. Use `--runtime` when you want to limit the install.
+
+Install one skill into specific multiple runtimes:
 
 ```bash
 anyskill install code-review --runtime codex,claude,cursor
@@ -222,6 +230,8 @@ anyskill diff <skill> [--runtime cursor]
 anyskill publish <skill> --from <runtime> [--bump patch|minor|major] [--force]
 anyskill doctor
 ```
+
+For `install`, omitting `--runtime` installs to every runtime listed in the skill's `anyskill.toml`.
 
 ## Local Development
 
