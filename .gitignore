@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Editor and local workspace files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Go build outputs
+/anyskill
+/*.test
+*.out
+coverage.txt
+coverage.out
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Local AnySkill state should live in the user's home directory, not the repo.
+.anyskill/

@@ -1,0 +1,7 @@
+id = "code-review"
+name = "Code Review"
+version = "1.0.0"
+description = "Review code for correctness, regressions, and missing tests."
+tags = ["core", "review"]
+owners = ["engineering"]
+runtimes = ["codex", "claude", "cursor"]
