@@ -50,5 +50,6 @@ fi
 
 echo ""
 echo "Next:"
-echo "  anyskill config set repo ${ROOT_DIR}"
+echo "  git clone <company-skills-repo> ~/company-skills"
+echo "  anyskill config set repo ~/company-skills"
 echo "  anyskill list"

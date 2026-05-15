@@ -2,15 +2,19 @@
 
 AnySkill is a small internal package manager for shared agent skills.
 
-It lets engineers install only the skills they want, keep those skills up to date, and share local improvements back to the company skills repo. It supports user-level installs for Codex, Claude, and Cursor.
+It lets engineers install only the skills they want, keep those skills up to date, and share local improvements back to a separate company skills repo. It supports user-level installs for Codex, Claude, and Cursor.
 
 ## Mental Model
 
 ```text
-company skills repo  ->  AnySkill CLI  ->  local agent skill folders
+AnySkill repo        ->  installs the anyskill CLI
+company skills repo  ->  stores shared skills
+anyskill CLI         ->  copies selected skills into local agent folders
 ```
 
-The company skills repo is the source of truth. AnySkill copies selected skills into your local agent runtime folders:
+AnySkill and the company skills repo are separate repositories.
+
+The company skills repo is the source of truth for skills. AnySkill copies selected skills from that repo into your local agent runtime folders:
 
 ```text
 Codex   ~/.agents/skills/<skill-id>
@@ -22,20 +26,15 @@ AnySkill does not write skill files into product repos like an iOS app repo. You
 
 ## First-Time Setup
 
-Clone the shared skills repo. This repo contains both the shared skills and the AnySkill installer:
+Install AnySkill from the AnySkill tool repo:
 
 ```bash
-git clone <company-skills-repo> ~/company-skills
-cd ~/company-skills
-```
-
-Run the installer from inside the cloned repo:
-
-```bash
+git clone https://github.com/Any-Soft/AnySkill.git ~/AnySkill
+cd ~/AnySkill
 ./install.sh
 ```
 
-This does not install AnySkill inside the repo. The installer builds the `anyskill` command into your user-level bin directory:
+The installer builds the `anyskill` command into your user-level bin directory:
 
 ```text
 ~/.anyskill/bin/anyskill
@@ -53,7 +52,13 @@ Reload your shell:
 source ~/.zshrc
 ```
 
-After this, `anyskill` can be run from any terminal directory. Point it at the cloned company skills repo so it knows where shared skills live:
+Clone the separate shared skills repo:
+
+```bash
+git clone <company-skills-repo> ~/company-skills
+```
+
+Point AnySkill at the cloned company skills repo so it knows where shared skills live:
 
 ```bash
 anyskill config set repo ~/company-skills
@@ -173,7 +178,9 @@ anyskill publish code-review --from cursor --bump minor
 
 ## Adding A New Skill
 
-Create a folder under `skills/`:
+Add new skills in the separate company skills repo, not in the AnySkill tool repo.
+
+In the company skills repo, create a folder under `skills/`:
 
 ```text
 skills/my-skill/
@@ -196,6 +203,7 @@ runtimes = ["codex", "claude", "cursor"]
 Then verify the repo:
 
 ```bash
+anyskill config set repo ~/company-skills
 anyskill list
 ```
 
@@ -233,14 +241,16 @@ Run without installing:
 
 ```bash
 go run ./cmd/anyskill --version
-go run ./cmd/anyskill list
+tmp_home=$(mktemp -d)
+HOME="$tmp_home" go run ./cmd/anyskill config set repo "$PWD/examples/company-skills"
+HOME="$tmp_home" go run ./cmd/anyskill list
 ```
 
 Use a temporary home directory when testing installs so your real agent folders are not touched:
 
 ```bash
 tmp_home=$(mktemp -d)
-HOME="$tmp_home" go run ./cmd/anyskill config set repo "$PWD"
+HOME="$tmp_home" go run ./cmd/anyskill config set repo "$PWD/examples/company-skills"
 HOME="$tmp_home" go run ./cmd/anyskill install code-review --runtime cursor
 find "$tmp_home/.cursor/skills" -maxdepth 3 -type f
 ```
