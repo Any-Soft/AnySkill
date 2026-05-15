@@ -22,20 +22,20 @@ AnySkill does not write skill files into product repos like an iOS app repo. You
 
 ## First-Time Setup
 
-Clone the shared skills repo:
+Clone the shared skills repo. This repo contains both the shared skills and the AnySkill installer:
 
 ```bash
 git clone <company-skills-repo> ~/company-skills
 cd ~/company-skills
 ```
 
-Install the CLI:
+Run the installer from inside the cloned repo:
 
 ```bash
 ./install.sh
 ```
 
-The installer builds `anyskill` into:
+This does not install AnySkill inside the repo. The installer builds the `anyskill` command into your user-level bin directory:
 
 ```text
 ~/.anyskill/bin/anyskill
@@ -53,7 +53,7 @@ Reload your shell:
 source ~/.zshrc
 ```
 
-Point AnySkill at your cloned company skills repo:
+After this, `anyskill` can be run from any terminal directory. Point it at the cloned company skills repo so it knows where shared skills live:
 
 ```bash
 anyskill config set repo ~/company-skills
